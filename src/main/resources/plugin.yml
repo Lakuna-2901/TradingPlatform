@@ -1,5 +1,7 @@
 name: TradingPlatform
-version: 1.0
+version: 1.0-lakuna.1
+api-version: '1.21'
+softdepend: [Vault]
 main: ru.zendal.TradingPlatform
 commands:
   trade:

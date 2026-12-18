@@ -65,7 +65,7 @@ public class ChestTradeSessionEvent implements Listener {
                 return;
             }
 
-            if (!event.getClickedInventory().getName().equalsIgnoreCase("container.inventory")) {
+            if (event.getClickedInventory().getType() != org.bukkit.event.inventory.InventoryType.PLAYER) {
                 Session session;
                 try {
                     session = manager.getSessionByInventory(inventory);
@@ -96,7 +96,7 @@ public class ChestTradeSessionEvent implements Listener {
      * @see TradeSession
      */
     private void changeSessionStatus(InventoryClickEvent event, Session session) {
-        if (event.getCurrentItem().getType() == Material.WOOL) {
+        if (org.bukkit.Tag.WOOL.isTagged(event.getCurrentItem().getType())) {
             byte data = event.getCurrentItem().getData().getData();
             if (data == 14) {
                 //2 Factor cancel trade

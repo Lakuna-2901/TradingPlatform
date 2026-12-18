@@ -3,7 +3,7 @@ storage:
   # Local - file in plugin folder
   # MongoDB - MongoDB NoSQL storage
   # MySQL - MySQL storage
-  type: MongoDB
+  type: Local  # Port: default changed from MongoDB to Local (Nitrite file) so it enables without a Mongo server
 
   setting:
     #host where store storage, if your use Local this parameter ignore

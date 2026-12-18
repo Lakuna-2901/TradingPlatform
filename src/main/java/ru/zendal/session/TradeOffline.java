@@ -249,8 +249,8 @@ public class TradeOffline {
         for (indexSlot = 45; indexSlot < 54; indexSlot++) {
             inventory.setItem(indexSlot, stick);
         }
-        inventory.setItem(9 * 1 + 4, ItemBuilder.get(Material.WOOL).setDurability((short) 5).build());
-        inventory.setItem(9 * 4 + 4, ItemBuilder.get(Material.WOOL).setDurability((short) 14).build());
+        inventory.setItem(9 * 1 + 4, ItemBuilder.get(Material.LIME_WOOL).build());
+        inventory.setItem(9 * 4 + 4, ItemBuilder.get(Material.RED_WOOL).build());
         inventory.setItem(9 * 5 + 4,
                 ItemBuilder
                         .get(Material.GOLD_NUGGET)

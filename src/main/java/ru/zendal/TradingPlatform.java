@@ -39,14 +39,19 @@ public class TradingPlatform extends JavaPlugin {
 
     @Override
     public void onEnable() {
+        try {
         Injector injector = Guice.createInjector(new TradingPlatformConfiguration(this));
         tradeSessionManager = injector.getInstance(TradeSessionManager.class);
 
         this.initListeners(injector);
         this.getCommand("trade").setExecutor(injector.getInstance(CommandManager.class));
         this.socketServer = injector.getInstance(SocketServer.class);
-
-
+        getLogger().info("TradingPlatform enabled (socket " + (socketServer != null) + ")");
+        } catch (Throwable e) {
+            // Port: surface enable failures instead of failing silently.
+            getLogger().log(java.util.logging.Level.SEVERE, "TradingPlatform enable failed", e);
+            throw e instanceof RuntimeException ? (RuntimeException) e : new RuntimeException(e);
+        }
     }
 
 
@@ -78,7 +83,7 @@ public class TradingPlatform extends JavaPlugin {
 
     @Override
     public void onDisable() {
-        tradeSessionManager.cancelAllSession();
+        if (tradeSessionManager != null) tradeSessionManager.cancelAllSession();
         if (socketServer != null) {
             socketServer.stop();
         }

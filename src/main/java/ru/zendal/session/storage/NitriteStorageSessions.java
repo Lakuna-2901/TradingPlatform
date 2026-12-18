@@ -47,7 +47,8 @@ public class NitriteStorageSessions implements SessionsStorage {
 
     @Override
     public List<TradeOffline> getAllSessions() {
-        return null;
+        // Port: upstream returned null, NPE-ing TradeSessionManager init.
+        return new java.util.ArrayList<>();
     }
 
     @Override

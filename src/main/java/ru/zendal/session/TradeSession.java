@@ -146,13 +146,13 @@ public class TradeSession implements Session {
             inventory.setItem(9 * i + 4, stick);
         }
 
-        ItemStack glass = new ItemStack(Material.STAINED_GLASS_PANE, 1, (short) 14);
+        ItemStack glass = new ItemStack(Material.RED_STAINED_GLASS_PANE, 1);
 
         ItemStack golderNugget = ItemBuilder.get(Material.GOLD_NUGGET).setDisplayName("Amount").build();
         this.insertItemBetweenIndex(inventory, glass, 45, 53);
 
-        ItemStack redWool = new ItemStack(Material.WOOL, 1, (short) 14);
-        ItemStack greenWool = new ItemStack(Material.WOOL, 1, (short) 5);
+        ItemStack redWool = new ItemStack(Material.RED_WOOL, 1);
+        ItemStack greenWool = new ItemStack(Material.LIME_WOOL, 1);
 
         inventory.setItem(9 * 4 + 4, redWool);
         inventory.setItem(9 * 1 + 4, greenWool);
@@ -299,8 +299,8 @@ public class TradeSession implements Session {
      * Change Visual status (change glass color on last line) in Inventory
      */
     private void changeVisualStatusTrade() {
-        ItemStack notReadyVisualStatus = new ItemStack(Material.STAINED_GLASS_PANE, 1, (short) 14);
-        ItemStack readyVisualStatus = new ItemStack(Material.STAINED_GLASS_PANE, 1, (short) 5);
+        ItemStack notReadyVisualStatus = new ItemStack(Material.RED_STAINED_GLASS_PANE, 1);
+        ItemStack readyVisualStatus = new ItemStack(Material.LIME_STAINED_GLASS_PANE, 1);
 
         ItemStack visualStatus = this.sellerReady ? readyVisualStatus : notReadyVisualStatus;
         this.insertItemBetweenIndex(this.inventory, visualStatus, 45, 48);

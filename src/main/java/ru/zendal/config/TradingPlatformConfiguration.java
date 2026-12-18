@@ -21,6 +21,8 @@ import ru.zendal.service.economy.DisabledEconomy;
 import ru.zendal.service.economy.EconomyProvider;
 import ru.zendal.service.economy.VaultEconomy;
 import ru.zendal.session.storage.MongoStorageSessions;
+import ru.zendal.session.storage.NitriteStorageSessions;
+import ru.zendal.session.storage.connection.builder.NitriteConnectionBuilder;
 import ru.zendal.session.storage.PacifierStorage;
 import ru.zendal.session.storage.SessionsStorage;
 import ru.zendal.session.storage.connection.builder.MongoConnectionBuilder;
@@ -132,7 +134,10 @@ public class TradingPlatformConfiguration extends AbstractModule {
 
     @Override
     protected void configure() {
-        if (plugin.getServer().getPluginManager().getPlugin("Vault") == null) {
+        // Port: Vault alone provides no economy; require a registered Economy
+        // service, otherwise VaultEconomy construction fails enable.
+        if (plugin.getServer().getPluginManager().getPlugin("Vault") == null
+                || plugin.getServer().getServicesManager().getRegistration(net.milkbowl.vault.economy.Economy.class) == null) {
             bind(EconomyProvider.class).to(DisabledEconomy.class);
             this.inventoryConfigBundleBuilder.setFlagEnableEconomy(false);
         } else {
@@ -278,6 +283,14 @@ public class TradingPlatformConfiguration extends AbstractModule {
             switch (Objects.requireNonNull(typeStorage)) {
                 case MONGO_DB:
                     sessionsStorage = this.getMongoStorage();
+                    break;
+                case LOCAL_STORAGE:
+                    // Port: upstream never wired Local storage (provider
+                    // returned null and enable failed). Use Nitrite file.
+                    sessionsStorage = new NitriteStorageSessions(new NitriteConnectionBuilder());
+                    break;
+                default:
+                    sessionsStorage = new PacifierStorage();
             }
         }
         return sessionsStorage;
